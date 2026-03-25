@@ -1,0 +1,792 @@
+/*
+ * Custom CSS – Dr. Thomas Muster Rhinoplastik LP
+ * Publicitas | Anthrazit/Gold Design
+ * Basierend auf Stitch-Export (stitch(1).zip)
+ *
+ * Einfuegen in: Divi > Theme Options > Custom CSS
+ * (oder per Code-Modul nur auf dieser LP-Seite)
+ */
+
+/* ==========================================================================
+   1. CSS Custom Properties (Fallback-Werte)
+   Divi Design Variables ueberschreiben diese automatisch.
+   ========================================================================== */
+
+:root {
+  --color-primary: #2C2C2C;
+  --color-accent: #C9A84C;
+  --color-bg: #FFFFFF;
+  --color-bg-alt: #F9F9F9;
+  --color-surface: #FDF8F8;
+  --color-surface-container: #F1EDEC;
+  --color-surface-container-low: #F7F2F2;
+  --color-text: #1C1B1B;
+  --color-text-muted: #5F5E5E;
+  --color-border: rgba(116, 120, 118, 0.2);
+  --font-heading: 'Noto Serif', Georgia, serif;
+  --font-body: 'Manrope', 'Segoe UI', sans-serif;
+  --space-section: 96px;
+  --space-section-mobile: 64px;
+  --transition-normal: 500ms ease;
+  --transition-fast: 300ms ease;
+}
+
+
+/* ==========================================================================
+   2. Sticky Mobile Bottom Bar
+   ========================================================================== */
+
+.sticky-bottom-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 9000;
+  display: flex;
+  gap: 0;
+  background: var(--color-bg);
+  border-top: 1px solid var(--color-border);
+  box-shadow: 0 -2px 12px rgba(0, 0, 0, 0.08);
+  padding: 12px 16px;
+  padding-bottom: calc(12px + env(safe-area-inset-bottom));
+}
+
+.sticky-bottom-bar .btn-phone,
+.sticky-bottom-bar .btn-termin {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 48px;
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  transition: background var(--transition-fast);
+  cursor: pointer;
+  border: none;
+}
+
+.sticky-bottom-bar .btn-phone {
+  background: var(--color-bg);
+  color: var(--color-primary);
+  border: 1px solid var(--color-border);
+  margin-right: 8px;
+}
+
+.sticky-bottom-bar .btn-termin {
+  background: var(--color-accent);
+  color: #fff;
+}
+
+.sticky-bottom-bar .btn-phone:hover,
+.sticky-bottom-bar .btn-phone:focus {
+  background: var(--color-surface-container-low);
+}
+
+.sticky-bottom-bar .btn-termin:hover,
+.sticky-bottom-bar .btn-termin:focus {
+  background: var(--color-primary);
+}
+
+@media (min-width: 1024px) {
+  .sticky-bottom-bar {
+    display: none;
+  }
+}
+
+body.has-sticky-bar {
+  padding-bottom: 80px;
+}
+
+@media (min-width: 1024px) {
+  body.has-sticky-bar {
+    padding-bottom: 0;
+  }
+}
+
+
+/* ==========================================================================
+   3. Skip-Link (Accessibility Pflicht)
+   ========================================================================== */
+
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: 0;
+  padding: 8px 16px;
+  background: var(--color-primary);
+  color: #ffffff;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  z-index: 99999;
+  transition: top 200ms ease;
+}
+
+.skip-link:focus {
+  top: 0;
+}
+
+
+/* ==========================================================================
+   4. Focus-Styles (WCAG AA Pflicht)
+   ========================================================================== */
+
+:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+.et_pb_button:focus-visible,
+.et_pb_module a:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+a:focus,
+button:focus,
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+
+/* ==========================================================================
+   5. prefers-reduced-motion (Accessibility Pflicht)
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+
+/* ==========================================================================
+   6. Mini-Header (Sticky, Glassmorphism)
+   Aus Stitch: fixed, bg-white/85, backdrop-blur-md, shadow-sm
+   ========================================================================== */
+
+.lp-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 8000;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+}
+
+.lp-header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 16px 32px;
+}
+
+.lp-header .praxis-name {
+  font-family: var(--font-heading);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Platz fuer fixed Header */
+body.has-lp-header {
+  padding-top: 72px;
+}
+
+@media (max-width: 767px) {
+  .lp-header-inner {
+    padding: 12px 16px;
+  }
+
+  body.has-lp-header {
+    padding-top: 60px;
+  }
+}
+
+
+/* ==========================================================================
+   7. Hero Section
+   ========================================================================== */
+
+.lp-hero {
+  min-height: 70vh;
+  display: flex;
+  align-items: center;
+  padding: var(--space-section) 0;
+}
+
+@media (max-width: 767px) {
+  .lp-hero {
+    min-height: auto;
+    padding: var(--space-section-mobile) 0;
+  }
+}
+
+/* Gold Label (Fachgebiet-Tagline) */
+.gold-label {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--color-accent);
+  margin-bottom: 16px;
+}
+
+/* Dekorative Gold-Linie */
+.gold-line {
+  width: 60px;
+  height: 1px;
+  background: var(--color-accent);
+  margin: 16px 0;
+}
+
+/* Overlapping Statement Box im Hero */
+.hero-statement-box {
+  position: absolute;
+  bottom: -24px;
+  left: -24px;
+  background: var(--color-primary);
+  color: #fff;
+  padding: 24px 28px;
+  max-width: 280px;
+  font-family: var(--font-body);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+
+/* ==========================================================================
+   8. Trust Bar
+   Aus Stitch: bg-surface-container, py-6, divide-x
+   ========================================================================== */
+
+.lp-trust-bar {
+  background: var(--color-surface-container);
+  padding: 24px 0;
+}
+
+.lp-trust-bar .et_pb_blurb {
+  text-align: center;
+}
+
+.lp-trust-bar .trust-value {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1.25rem;
+  color: var(--color-text);
+}
+
+.lp-trust-bar .trust-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--color-text-muted);
+  margin-top: 4px;
+}
+
+@media (max-width: 767px) {
+  .lp-trust-bar .et_pb_row {
+    flex-wrap: wrap;
+  }
+
+  .lp-trust-bar .et_pb_column {
+    width: 50% !important;
+    margin-bottom: 16px;
+  }
+}
+
+
+/* ==========================================================================
+   9. Anliegen-Kacheln (Common Concerns)
+   Aus Stitch: border-r border-b, hover:bg-surface-container-low, 500ms
+   ========================================================================== */
+
+.lp-anliegen .et_pb_blurb {
+  padding: 48px;
+  border-right: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+  transition: background-color var(--transition-normal);
+  height: 100%;
+}
+
+.lp-anliegen .et_pb_blurb:hover {
+  background-color: var(--color-surface-container-low);
+}
+
+/* Kein sichtbarer Border-Radius, kein Shadow */
+.lp-anliegen .et_pb_blurb .et_pb_main_blurb_image {
+  color: var(--color-accent);
+  margin-bottom: 16px;
+}
+
+
+/* ==========================================================================
+   10. Arzt-Profil
+   Aus Stitch: 2-spaltig, Gold Accent Box overlay, bg-surface
+   ========================================================================== */
+
+.lp-arzt {
+  background: var(--color-surface);
+}
+
+/* Gold Overlay Box auf Arztfoto */
+.arzt-accent-box {
+  position: absolute;
+  bottom: -16px;
+  right: -16px;
+  background: var(--color-accent);
+  color: #fff;
+  padding: 20px 24px;
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.arzt-accent-box .label {
+  font-family: var(--font-body);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  opacity: 0.8;
+  margin-top: 4px;
+}
+
+/* Credentials Grid */
+.credentials-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin: 24px 0;
+}
+
+.credential-item .credential-value {
+  font-family: var(--font-heading);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.credential-item .credential-label {
+  font-size: 12px;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+/* Arztfoto */
+.arzt-foto {
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  width: 100%;
+  filter: grayscale(100%);
+}
+
+
+/* ==========================================================================
+   11. Prozess-Schritte (Timeline)
+   Aus Stitch: horizontal, gold marker, connecting line
+   ========================================================================== */
+
+.lp-schritte .step-number {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 12px;
+  height: 12px;
+  background: var(--color-accent);
+  margin-bottom: 16px;
+  flex-shrink: 0;
+}
+
+.lp-schritte .step-label {
+  font-family: var(--font-body);
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--color-text-muted);
+  margin-bottom: 8px;
+}
+
+.lp-schritte .step-title {
+  font-family: var(--font-heading);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--color-text);
+  margin-bottom: 8px;
+}
+
+/* Verbindungslinie (Desktop) */
+@media (min-width: 1024px) {
+  .lp-schritte .et_pb_row {
+    position: relative;
+  }
+
+  .lp-schritte .et_pb_row::before {
+    content: '';
+    position: absolute;
+    top: 6px;
+    left: calc(12.5% + 6px);
+    right: calc(12.5% + 6px);
+    height: 1px;
+    background: var(--color-border);
+    z-index: 0;
+  }
+}
+
+
+/* ==========================================================================
+   12. Patientenstimmen (Testimonials)
+   Aus Stitch: bg-white, p-10, hover:bg-surface-container-low, 500ms
+   ========================================================================== */
+
+.lp-testimonials {
+  background: var(--color-surface-container);
+}
+
+.lp-testimonials .testimonial-card {
+  background: #fff;
+  padding: 40px;
+  transition: background-color var(--transition-normal);
+}
+
+.lp-testimonials .testimonial-card:hover {
+  background-color: var(--color-surface-container-low);
+}
+
+.lp-testimonials .quote-mark {
+  font-family: var(--font-heading);
+  font-size: 3rem;
+  color: var(--color-accent);
+  line-height: 1;
+  margin-bottom: 16px;
+}
+
+.lp-testimonials .quote-text {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: var(--color-text);
+  margin-bottom: 24px;
+}
+
+.lp-testimonials .quote-author {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--color-text-muted);
+}
+
+.lp-testimonials .stars {
+  color: var(--color-accent);
+}
+
+
+/* ==========================================================================
+   13. Standort
+   ========================================================================== */
+
+.lp-standort .standort-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.lp-standort .standort-icon {
+  color: var(--color-text-muted);
+  flex-shrink: 0;
+}
+
+.lp-standort .map-placeholder {
+  background: var(--color-surface-container);
+  aspect-ratio: 4 / 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-muted);
+}
+
+
+/* ==========================================================================
+   14. FAQ Accordion
+   Aus Stitch: serif question, gold chevron, spacing only
+   ========================================================================== */
+
+.lp-faq .et_pb_toggle_title {
+  font-family: var(--font-heading);
+  font-size: 1.1rem;
+  font-weight: 400;
+  color: var(--color-text);
+  padding: 24px 0;
+  border: none;
+}
+
+.lp-faq .et_pb_toggle_content {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: var(--color-text-muted);
+  padding-bottom: 24px;
+}
+
+/* Gold Chevron */
+.lp-faq .et_pb_toggle .et_pb_toggle_title::after {
+  color: var(--color-accent);
+}
+
+.lp-faq .et_pb_toggle_title:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* Trennlinien zwischen Items */
+.lp-faq .et_pb_toggle {
+  border-bottom: 1px solid var(--color-border);
+}
+
+
+/* ==========================================================================
+   15. Final CTA
+   Aus Stitch: bg-anthracite, centered, gold button
+   ========================================================================== */
+
+.lp-final-cta {
+  background: var(--color-primary);
+  color: #fff;
+  text-align: center;
+  padding: var(--space-section) 0;
+}
+
+.lp-final-cta h2 {
+  font-family: var(--font-heading);
+  color: #fff;
+}
+
+.lp-final-cta .gold-label {
+  color: var(--color-accent);
+}
+
+
+/* ==========================================================================
+   16. Mini-Footer
+   Aus Stitch: border-t, divide-x, hover:text-gold
+   ========================================================================== */
+
+.lp-footer {
+  padding: 24px 0;
+  border-top: 1px solid var(--color-border);
+  text-align: center;
+}
+
+.lp-footer a {
+  color: var(--color-text-muted);
+  font-family: var(--font-body);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  text-decoration: none;
+  margin: 0 16px;
+  transition: color var(--transition-fast);
+}
+
+.lp-footer a:hover,
+.lp-footer a:focus {
+  color: var(--color-accent);
+}
+
+
+/* ==========================================================================
+   17. Button-Styles
+   Aus Stitch: tracking-widest uppercase, hover:bg-anthracite / hover:bg-gold
+   ========================================================================== */
+
+/* Primaer: Anthrazit, Hover Gold */
+.et_pb_button.btn-primary {
+  min-height: 48px;
+  padding: 16px 40px;
+  background: var(--color-primary);
+  color: #ffffff;
+  border: none;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  text-decoration: none;
+  transition: all var(--transition-fast);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.et_pb_button.btn-primary:hover,
+.et_pb_button.btn-primary:focus {
+  background: var(--color-accent);
+  color: #ffffff;
+}
+
+/* Gold: fuer Final CTA */
+.et_pb_button.btn-gold {
+  min-height: 48px;
+  padding: 20px 48px;
+  background: var(--color-accent);
+  color: #ffffff;
+  border: none;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  text-decoration: none;
+  transition: all var(--transition-fast);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.et_pb_button.btn-gold:hover,
+.et_pb_button.btn-gold:focus {
+  background: #ffffff;
+  color: var(--color-primary);
+}
+
+/* Sekundaer: Outline */
+.et_pb_button.btn-secondary {
+  min-height: 48px;
+  padding: 16px 40px;
+  background: transparent;
+  color: var(--color-primary);
+  border: 1px solid var(--color-border);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  text-decoration: none;
+  transition: all var(--transition-fast);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.et_pb_button.btn-secondary:hover,
+.et_pb_button.btn-secondary:focus {
+  background: var(--color-surface-container);
+}
+
+/* Header CTA: Gold */
+.et_pb_button.btn-header-cta {
+  padding: 8px 24px;
+  background: var(--color-accent);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  border: none;
+  transition: all var(--transition-fast);
+}
+
+.et_pb_button.btn-header-cta:hover,
+.et_pb_button.btn-header-cta:focus {
+  background: var(--color-primary);
+}
+
+/* Mobile: volle Breite */
+@media (max-width: 767px) {
+  .et_pb_button.btn-primary,
+  .et_pb_button.btn-secondary {
+    width: 100%;
+  }
+}
+
+
+/* ==========================================================================
+   18. Telefon-Link
+   ========================================================================== */
+
+a.tel-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-decoration: none;
+  min-height: 44px;
+  padding: 0 4px;
+  transition: color var(--transition-fast);
+}
+
+a.tel-link:hover,
+a.tel-link:focus {
+  color: var(--color-accent);
+}
+
+
+/* ==========================================================================
+   19. Bilder
+   ========================================================================== */
+
+.et_pb_image_wrap img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.img-placeholder {
+  background: var(--color-surface-container);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-muted);
+  font-size: 13px;
+  font-family: var(--font-body);
+}
+
+.arzt-foto {
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  width: 100%;
+  filter: grayscale(100%);
+}
+
+
+/* ==========================================================================
+   20. Tonal Shift (Section-Uebergang)
+   Aus Stitch: linear-gradient to bottom, #fff -> #f1edec
+   ========================================================================== */
+
+.tonal-shift {
+  background: linear-gradient(to bottom, #ffffff, var(--color-surface-container));
+}
