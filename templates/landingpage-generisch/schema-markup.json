@@ -1,0 +1,235 @@
+{
+  "_info": "Schema Markup Templates fuer generische Arztpraxis-Landingpage",
+  "_info2": "Einfuegen per Divi Code-Modul im <head> oder als Custom HTML im Page-Settings HEAD-Feld",
+  "_stand": "Maerz 2026",
+  "_quellen": ["https://schema.org/MedicalClinic", "https://schema.org/Physician", "https://schema.org/FAQPage"],
+
+  "MedicalClinic": {
+    "_beschreibung": "Basis-Schema fuer die Praxis. Pflicht auf jeder LP.",
+    "_code": {
+      "@context": "https://schema.org",
+      "@type": "MedicalClinic",
+      "name": "[PRAXISNAME]",
+      "description": "[PRAXISBESCHREIBUNG, 1-2 Saetze]",
+      "url": "https://www.[DOMAIN].at/[LANDINGPAGE-SLUG]/",
+      "telephone": "+43[VORWAHL][NUMMER]",
+      "email": "[EMAIL]",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "[STRASSE HAUSNUMMER]",
+        "addressLocality": "[STADT]",
+        "postalCode": "[PLZ]",
+        "addressCountry": "AT"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": "[BREITENGRAD]",
+        "longitude": "[LAENGENGRAD]"
+      },
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Monday", "Tuesday"],
+          "opens": "08:00",
+          "closes": "18:00"
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Wednesday"],
+          "opens": "08:00",
+          "closes": "13:00"
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Thursday", "Friday"],
+          "opens": "08:00",
+          "closes": "17:00"
+        }
+      ],
+      "medicalSpecialty": "[FACHRICHTUNG, z.B. Ophthalmology]",
+      "priceRange": "[z.B. Kassenarzt / Wahlarzt]",
+      "currenciesAccepted": "EUR",
+      "paymentAccepted": "Karte, Barzahlung",
+      "hasMap": "https://maps.google.com/?q=[ADRESSE-URL-ENCODED]",
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "[z.B. 4.9]",
+        "reviewCount": "[ANZAHL BEWERTUNGEN]",
+        "bestRating": "5"
+      },
+      "sameAs": [
+        "https://www.docfinder.at/[PRAXISNAME]",
+        "https://www.aerztekammer.at/[PROFIL]"
+      ]
+    }
+  },
+
+  "Physician": {
+    "_beschreibung": "Arzt-Profil. Kombinieren mit MedicalClinic via @graph.",
+    "_code": {
+      "@context": "https://schema.org",
+      "@type": "Physician",
+      "name": "[DR. VORNAME NACHNAME]",
+      "honorificPrefix": "[Dr. / Prim. Dr. / etc.]",
+      "jobTitle": "[FACHARZTTITEL, z.B. Fachärztin für Augenheilkunde]",
+      "description": "[2-3 Saetze ueber den Arzt]",
+      "image": "https://[DOMAIN]/[PFAD-ZUM-FOTO].webp",
+      "worksFor": {
+        "@type": "MedicalClinic",
+        "name": "[PRAXISNAME]"
+      },
+      "medicalSpecialty": "[FACHRICHTUNG]",
+      "alumniOf": {
+        "@type": "CollegeOrUniversity",
+        "name": "[UNIVERSITAET]"
+      },
+      "hasCredential": [
+        {
+          "@type": "EducationalOccupationalCredential",
+          "credentialCategory": "degree",
+          "name": "[AUSBILDUNG/ZERTIFIZIERUNG]"
+        }
+      ]
+    }
+  },
+
+  "FAQPage": {
+    "_beschreibung": "FAQ-Schema fuer Section 8. Max. 6-8 Fragen.",
+    "_hinweis": "Fragen und Antworten muessen exakt dem sichtbaren Text entsprechen.",
+    "_code": {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Brauche ich eine Ueberweisung?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "[ANTWORT in Patientensprache, max. 2-3 Saetze]"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Nehmen Sie Kassenpatient:innen an?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "[ANTWORT: Kasse / Wahlarzt / beides]"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Wie lange dauert ein Ersttermin?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "[ANTWORT: konkret in Minuten]"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Was soll ich zum Ersttermin mitbringen?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "[ANTWORT: Liste der Dokumente]"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Wie kann ich einen Termin vereinbaren?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "[ANTWORT: Telefon + Formular erwaehnen]"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Werden auch Kinder behandelt?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "[ANTWORT: ja/nein + ab welchem Alter]"
+          }
+        }
+      ]
+    }
+  },
+
+  "BreadcrumbList": {
+    "_beschreibung": "Breadcrumb-Schema. Nur wenn LP in Website-Struktur eingebunden ist.",
+    "_hinweis": "Bei reinen Ads-LPs ohne Navigation kann dies entfallen.",
+    "_code": {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Startseite",
+          "item": "https://www.[DOMAIN].at/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "[FACHRICHTUNG, z.B. Augenarzt Wien]",
+          "item": "https://www.[DOMAIN].at/[LANDINGPAGE-SLUG]/"
+        }
+      ]
+    }
+  },
+
+  "_kombiniertes_beispiel": {
+    "_beschreibung": "Alle Schemas in einem @graph Block. Empfohlen fuer saubere Strukturierung.",
+    "_code": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "MedicalClinic",
+          "@id": "https://www.[DOMAIN].at/#praxis",
+          "name": "[PRAXISNAME]",
+          "telephone": "+43[VORWAHL][NUMMER]",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "[STRASSE]",
+            "addressLocality": "[STADT]",
+            "postalCode": "[PLZ]",
+            "addressCountry": "AT"
+          },
+          "medicalSpecialty": "[FACHRICHTUNG]",
+          "aggregateRating": {
+            "@type": "AggregateRating",
+            "ratingValue": "4.9",
+            "reviewCount": "120",
+            "bestRating": "5"
+          }
+        },
+        {
+          "@type": "Physician",
+          "@id": "https://www.[DOMAIN].at/#arzt",
+          "name": "[DR. VORNAME NACHNAME]",
+          "jobTitle": "[FACHARZTTITEL]",
+          "worksFor": {"@id": "https://www.[DOMAIN].at/#praxis"}
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://www.[DOMAIN].at/[LANDINGPAGE-SLUG]/#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "[FRAGE 1]",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "[ANTWORT 1]"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+
+  "_einfuegen_anleitung": {
+    "schritt_1": "JSON-LD Code in <script type='application/ld+json'> einwickeln",
+    "schritt_2": "In Divi: Seite oeffnen > Page Settings (Zahnrad) > Advanced > Code in <head>",
+    "schritt_3": "Platzhalter [IN ECKIGEN KLAMMERN] mit echten Praxisdaten ersetzen",
+    "schritt_4": "Validieren: https://search.google.com/test/rich-results",
+    "schritt_5": "Zweite Validierung: https://validator.schema.org/"
+  }
+}

@@ -1,0 +1,530 @@
+/*
+ * Custom CSS – Generische Landingpage
+ * Publicitas | Arztpraxis-Websites Oesterreich
+ * Stand: Maerz 2026 (Divi 5.1)
+ *
+ * Einfuegen in: Divi > Theme Options > Custom CSS
+ * (oder per Code-Modul nur auf der jeweiligen LP-Seite)
+ *
+ * Alle Variablen in Divi Design Variables definieren,
+ * diese Datei setzt nur die nicht-builder-baren Styles.
+ */
+
+/* ==========================================================================
+   1. CSS Custom Properties (Fallback-Werte)
+   Werden ueberschrieben, sobald Divi Design Variables gesetzt sind.
+   ========================================================================== */
+
+:root {
+  --color-primary: #2E6B7E;
+  --color-primary-dark: #1e4e5e;
+  --color-neutral-900: #111827;
+  --color-neutral-500: #6B7280;
+  --color-neutral-100: #F3F4F6;
+  --color-bg: #ffffff;
+  --font-heading: 'DM Serif Display', Georgia, serif;
+  --font-body: 'Source Sans 3', 'Segoe UI', sans-serif;
+  --space-section: 80px;
+  --space-section-mobile: 60px;
+  --transition-normal: 300ms ease;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+}
+
+
+/* ==========================================================================
+   2. Sticky Mobile Bottom Bar
+   Einfuegen per Code-Modul am Seitenende (vor Footer).
+   CSS hier gilt global – mit Klasse eingrenzen wenn noetig.
+   ========================================================================== */
+
+.sticky-bottom-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 9000;
+  display: flex;
+  gap: 0;
+  background: var(--color-bg);
+  border-top: 1px solid var(--color-neutral-100);
+  box-shadow: 0 -2px 12px rgba(0, 0, 0, 0.08);
+  padding: 12px 16px;
+  padding-bottom: calc(12px + env(safe-area-inset-bottom)); /* iPhone-Notch */
+}
+
+.sticky-bottom-bar .btn-phone,
+.sticky-bottom-bar .btn-termin {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 48px;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background var(--transition-normal), transform 200ms ease;
+  cursor: pointer;
+  border: none;
+}
+
+.sticky-bottom-bar .btn-phone {
+  background: #fff;
+  color: var(--color-primary);
+  border: 2px solid var(--color-primary);
+  margin-right: 8px;
+}
+
+.sticky-bottom-bar .btn-termin {
+  background: var(--color-primary);
+  color: #fff;
+}
+
+.sticky-bottom-bar .btn-phone:hover,
+.sticky-bottom-bar .btn-phone:focus {
+  background: var(--color-neutral-100);
+}
+
+.sticky-bottom-bar .btn-termin:hover,
+.sticky-bottom-bar .btn-termin:focus {
+  background: var(--color-primary-dark);
+  transform: translateY(-1px);
+}
+
+/* Nur auf Mobile anzeigen */
+@media (min-width: 1024px) {
+  .sticky-bottom-bar {
+    display: none;
+  }
+}
+
+/* Seiteninhalt nach oben verschieben, damit nichts verdeckt wird */
+body.has-sticky-bar {
+  padding-bottom: 80px;
+}
+
+@media (min-width: 1024px) {
+  body.has-sticky-bar {
+    padding-bottom: 0;
+  }
+}
+
+
+/* ==========================================================================
+   3. Skip-Link (Accessibility Pflicht)
+   Einfuegen als erstes Element im Body / Global Header.
+   ========================================================================== */
+
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: 0;
+  padding: 8px 16px;
+  background: var(--color-primary);
+  color: #ffffff;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  z-index: 99999;
+  border-radius: 0 0 var(--radius-sm) 0;
+  transition: top 200ms ease;
+}
+
+.skip-link:focus {
+  top: 0;
+}
+
+
+/* ==========================================================================
+   4. Focus-Styles (WCAG AA Pflicht)
+   Divi's Standard-Focus-Styles sind unzureichend.
+   ========================================================================== */
+
+:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Divi-Buttons und Module */
+.et_pb_button:focus-visible,
+.et_pb_module a:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+/* Fuer Browser ohne :focus-visible Support */
+a:focus,
+button:focus,
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+
+/* ==========================================================================
+   5. prefers-reduced-motion (Accessibility Pflicht)
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .sticky-bottom-bar .btn-termin:hover {
+    transform: none;
+  }
+}
+
+
+/* ==========================================================================
+   6. Mini-Header Styles
+   Gilt fuer den Theme Builder Header der Landingpage.
+   ========================================================================== */
+
+.lp-header {
+  position: sticky;
+  top: 0;
+  z-index: 8000;
+  background: var(--color-bg);
+  border-bottom: 1px solid var(--color-neutral-100);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.lp-header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+  height: 64px;
+}
+
+/* Auf Mobile: kompakter */
+@media (max-width: 767px) {
+  .lp-header-inner {
+    height: 56px;
+    padding: 0 16px;
+  }
+}
+
+
+/* ==========================================================================
+   7. Hero Section
+   ========================================================================== */
+
+.lp-hero {
+  min-height: 55vh; /* Nicht 100vh auf Mobile */
+  display: flex;
+  align-items: center;
+}
+
+@media (max-width: 767px) {
+  .lp-hero {
+    min-height: auto;
+    padding-top: 48px;
+    padding-bottom: 48px;
+  }
+}
+
+/* Proof Chips im Hero */
+.proof-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 16px 0 24px;
+}
+
+.proof-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  background: var(--color-neutral-100);
+  border-radius: 100px;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-neutral-900);
+  white-space: nowrap;
+}
+
+
+/* ==========================================================================
+   8. Trust Bar
+   ========================================================================== */
+
+.lp-trust-bar {
+  padding: 20px 0;
+  border-bottom: 1px solid var(--color-neutral-100);
+}
+
+.lp-trust-bar .et_pb_blurb {
+  text-align: center;
+}
+
+@media (max-width: 767px) {
+  .lp-trust-bar .et_pb_row {
+    flex-wrap: wrap;
+  }
+
+  .lp-trust-bar .et_pb_column {
+    width: 50% !important;
+    margin-bottom: 12px;
+  }
+}
+
+
+/* ==========================================================================
+   9. Anliegen-Kacheln (Section 3)
+   ========================================================================== */
+
+.lp-anliegen .et_pb_blurb {
+  border: 1px solid var(--color-neutral-200);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  transition: box-shadow var(--transition-normal), transform 200ms ease;
+  height: 100%;
+}
+
+.lp-anliegen .et_pb_blurb:hover {
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+  transform: translateY(-2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lp-anliegen .et_pb_blurb:hover {
+    transform: none;
+  }
+}
+
+
+/* ==========================================================================
+   10. Prozess-Schritte (Section 5)
+   ========================================================================== */
+
+.lp-schritte .step-number {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--color-primary);
+  color: #ffffff;
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin: 0 auto 16px;
+  flex-shrink: 0;
+}
+
+/* Verbindungslinie zwischen Schritten (Desktop) */
+@media (min-width: 1024px) {
+  .lp-schritte .et_pb_row {
+    position: relative;
+  }
+
+  .lp-schritte .et_pb_row::before {
+    content: '';
+    position: absolute;
+    top: 24px; /* Mitte der Kreis-Icons */
+    left: calc(16.666% + 24px);
+    right: calc(16.666% + 24px);
+    height: 2px;
+    background: var(--color-neutral-200);
+    z-index: 0;
+  }
+}
+
+
+/* ==========================================================================
+   11. FAQ Accordion
+   ========================================================================== */
+
+.lp-faq .et_pb_toggle_title {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--color-neutral-900);
+  padding: 20px 0;
+}
+
+.lp-faq .et_pb_toggle_content {
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: var(--color-neutral-500);
+  padding-bottom: 20px;
+}
+
+/* Fokus-Indikator fuer Accordion-Titel */
+.lp-faq .et_pb_toggle_title:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+
+/* ==========================================================================
+   12. Mini-Footer
+   ========================================================================== */
+
+.lp-footer {
+  padding: 20px 0;
+  border-top: 1px solid var(--color-neutral-100);
+  text-align: center;
+}
+
+.lp-footer a {
+  color: var(--color-neutral-500);
+  font-size: 13px;
+  text-decoration: none;
+  margin: 0 12px;
+  transition: color var(--transition-normal);
+}
+
+.lp-footer a:hover,
+.lp-footer a:focus {
+  color: var(--color-primary);
+  text-decoration: underline;
+}
+
+
+/* ==========================================================================
+   13. Button-Styles (Ergaenzung zu Divi Presets)
+   ========================================================================== */
+
+/* Primaer-Button */
+.et_pb_button.btn-primary {
+  min-height: 48px;
+  padding: 0 28px;
+  background: var(--color-primary);
+  color: #ffffff;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background var(--transition-normal), transform 200ms ease, box-shadow 200ms ease;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.et_pb_button.btn-primary:hover,
+.et_pb_button.btn-primary:focus {
+  background: var(--color-primary-dark);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.et_pb_button.btn-primary:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+/* Mobile: volle Breite */
+@media (max-width: 767px) {
+  .et_pb_button.btn-primary {
+    width: 100%;
+  }
+}
+
+/* Sekundaer-Button (Outline) */
+.et_pb_button.btn-secondary {
+  min-height: 48px;
+  padding: 0 28px;
+  background: transparent;
+  color: var(--color-primary);
+  border: 2px solid var(--color-primary);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background var(--transition-normal), color var(--transition-normal);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.et_pb_button.btn-secondary:hover,
+.et_pb_button.btn-secondary:focus {
+  background: var(--color-primary);
+  color: #ffffff;
+}
+
+@media (max-width: 767px) {
+  .et_pb_button.btn-secondary {
+    width: 100%;
+  }
+}
+
+
+/* ==========================================================================
+   14. Telefon-Link (Click-to-Call)
+   ========================================================================== */
+
+a.tel-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--color-neutral-900);
+  font-family: var(--font-body);
+  font-weight: 600;
+  text-decoration: none;
+  min-height: 44px; /* WCAG Tap-Target */
+  padding: 0 4px;
+  transition: color var(--transition-normal);
+}
+
+a.tel-link:hover,
+a.tel-link:focus {
+  color: var(--color-primary);
+}
+
+
+/* ==========================================================================
+   15. Bilder und Platzhalter
+   ========================================================================== */
+
+/* Verhindert CLS: Bilder immer mit expliziter Groesse */
+.et_pb_image_wrap img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Bildplatzhalter */
+.img-placeholder {
+  background: var(--color-neutral-100);
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-neutral-500);
+  font-size: 13px;
+  font-family: var(--font-body);
+}
+
+/* Arztfoto Portrait */
+.arzt-foto {
+  border-radius: var(--radius-md);
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  width: 100%;
+}
